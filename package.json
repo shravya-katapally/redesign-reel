@@ -1,0 +1,30 @@
+{
+  "name": "redesign-reel",
+  "description": "A Figma plugin that turns two versions of a screen into an animated walkthrough of every change",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "github:shravya-katapally/redesign-reel",
+  "bugs": "https://github.com/shravya-katapally/redesign-reel/issues",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "types": "tsc --noEmit -p tsconfig.json",
+    "brand": "node scripts/check-brand.mjs",
+    "format": "prettier --write \"src/**/*.{ts,css}\" \"tests/*.ts\" \"scripts/*.mjs\"",
+    "check": "npm run types && npm run brand && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "h264-mp4-encoder": "^1.0.12"
+  }
+}

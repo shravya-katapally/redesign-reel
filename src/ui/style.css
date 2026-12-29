@@ -1,0 +1,1455 @@
+/*
+ * The look of the plugin window. Colors are Figma's own theme variables, so light and dark follow the user's Figma
+ * (rule 18e). Sizes that are used in many places are named below.
+ */
+:root {
+  --row: 24px; /* Height of fields, buttons and rows */
+  --column: 140px; /* One of the two columns */
+  --radius: 5px;
+  --radius-popup: 13px;
+  --line: 1px solid var(--figma-color-border);
+  --line-active: 1px solid var(--figma-color-border-selected);
+  --outline: 0 0 0 1px var(--figma-color-border);
+  --font: Inter, system-ui, sans-serif;
+  --checkers: repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0/8px 8px; /* Behind see-through colors */
+  --swatch-edge: inset 0 0 0 1px rgba(128, 128, 128, 0.3);
+}
+
+/* --- Fonts --- */
+@font-face {
+  font-family: Caveat;
+  font-weight: 400;
+  src: url('./fonts/Caveat-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  src: url('./fonts/Inter-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 500;
+  src: url('./fonts/Inter-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  src: url('./fonts/Inter-Bold.woff2') format('woff2');
+}
+
+/* --- Basics --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--figma-color-bg);
+}
+body {
+  font: 400 11px/16px var(--font);
+  letter-spacing: 0.005em;
+  color: var(--figma-color-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  letter-spacing: inherit;
+}
+:focus-visible {
+  outline: var(--line-active);
+  outline-offset: 1px;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* --- Header, footer and buttons --- */
+.header {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 8px 0 16px;
+}
+.header h1 {
+  font: 500 13px/22px var(--font);
+  flex: 1;
+}
+.header.has-back {
+  padding-left: 8px;
+}
+.header.tall {
+  height: 56px;
+}
+.textbtn {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  padding-left: 8px;
+  border-radius: var(--radius);
+}
+.textbtn:hover:not(:disabled),
+.iconbtn:hover {
+  background: var(--figma-color-bg-hover);
+}
+.textbtn:disabled {
+  color: var(--figma-color-text-disabled);
+  background: none;
+}
+.textbtn:active:not(:disabled),
+.iconbtn:active {
+  background: var(--figma-color-bg-pressed);
+}
+.iconbtn {
+  display: flex;
+  border-radius: var(--radius);
+}
+.content {
+  padding: 0 16px 16px;
+}
+.muted {
+  color: var(--figma-color-text-secondary);
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: var(--line);
+}
+.btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.btn.primary {
+  background: var(--figma-color-bg-brand);
+  color: var(--figma-color-text-onbrand);
+}
+.btn.primary:hover {
+  background: var(--figma-color-bg-brand-hover);
+}
+.btn.primary:active {
+  background: var(--figma-color-bg-brand-pressed);
+}
+.btn.primary:disabled {
+  background: var(--figma-color-bg-disabled);
+  color: var(--figma-color-text-ondisabled);
+}
+.btn.arrow {
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
+}
+.btn.arrow .icon {
+  margin-left: -2px;
+}
+.btn.secondary {
+  border: var(--line);
+  padding: 0 12px;
+}
+.btn.secondary:hover {
+  background: var(--figma-color-bg-hover);
+}
+
+/* --- 1. Select Frames --- */
+.frames {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.slot {
+  position: relative;
+  width: var(--column);
+}
+.badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--figma-color-bg);
+  background: var(--figma-color-bg-tertiary);
+  font-weight: 500;
+  text-align: center;
+  background-clip: padding-box;
+}
+.thumb {
+  width: var(--column);
+  height: 140px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thumb.empty {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect x='.5' y='.5' width='139' height='139' rx='4.5' fill='none' stroke='%23888' stroke-opacity='.35' stroke-dasharray='4 4'/%3E%3C/svg%3E");
+}
+.thumb.filled {
+  background: var(--figma-color-bg-secondary);
+}
+.thumb img {
+  max-width: 108px;
+  max-height: 108px;
+  border-radius: 4px;
+  display: block;
+}
+.label {
+  display: block;
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: 0.03em;
+  color: var(--figma-color-text-secondary);
+  margin: 8px 0 2px;
+}
+.use {
+  width: var(--column);
+  height: var(--row);
+  border: var(--line);
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.use:not(:disabled):hover {
+  background: var(--figma-color-bg-hover);
+}
+.use:disabled {
+  color: var(--figma-color-text-disabled);
+}
+.field {
+  display: flex;
+  align-items: center;
+  width: var(--column);
+  height: var(--row);
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+  color: var(--figma-color-text-secondary);
+  border: 1px solid transparent;
+  text-align: left;
+}
+.field > * {
+  margin-top: -1px;
+  margin-bottom: -1px;
+}
+.field .icon:first-child {
+  margin-left: -1px;
+  color: var(--figma-color-icon);
+}
+.field .icon:last-child {
+  margin-right: -1px;
+  color: var(--figma-color-icon);
+}
+.field .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.field:hover,
+.field:focus-visible {
+  border-color: var(--figma-color-border-danger-strong);
+}
+.field:hover .icon:last-child,
+.field:focus-visible .icon:last-child {
+  color: var(--figma-color-icon-danger);
+}
+
+/* "Edit this animation" and its popup (rules 15b to 15e). */
+.again {
+  margin-top: 8px;
+  padding: 4px 8px 8px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+}
+.again .line {
+  display: flex;
+}
+.again p {
+  padding-left: 24px;
+  overflow-wrap: anywhere;
+}
+.again .check:disabled {
+  color: var(--figma-color-text-disabled);
+}
+.again .check:disabled .tick {
+  border-color: var(--figma-color-icon-disabled);
+}
+.about {
+  position: absolute;
+  z-index: 10;
+  top: 14px;
+  left: 16px;
+  width: 288px;
+  padding-bottom: 4px;
+  border: var(--line);
+  border-radius: var(--radius-popup);
+  background: var(--figma-color-bg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.about .top {
+  display: flex;
+  align-items: center;
+  padding: 8px 8px 4px 12px;
+  margin-bottom: 4px;
+  border-bottom: var(--line);
+}
+.about > :not(.top) {
+  padding: 0 12px;
+}
+.about > :not(.top) + div {
+  margin-top: 8px;
+}
+
+/* --- Progress and the last screen --- */
+.spinner {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 2px;
+  border-radius: 50%;
+  border: 1px solid var(--figma-color-icon-secondary);
+  border-top-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+.wait {
+  width: var(--row);
+  height: var(--row);
+  align-items: center;
+  justify-content: center;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--figma-color-bg-tertiary);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.bar i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--figma-color-bg-brand);
+  transition: width 0.2s;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px;
+  border: var(--line);
+  border-radius: var(--radius);
+}
+.modes {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-tertiary);
+  color: var(--figma-color-icon-secondary);
+}
+.modes span {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+.modes .on {
+  background: var(--figma-color-bg);
+  color: var(--figma-color-icon-brand);
+}
+
+/* “Need the file again?” in the last window (rule 34d). */
+.lost {
+  margin-top: 12px;
+}
+.use.lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+}
+
+/* --- Layout: the side panel, and the main column that scrolls when the window is short --- */
+#app {
+  display: flex;
+  width: max-content;
+  min-height: 100vh;
+}
+.main {
+  position: relative;
+  width: 320px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+}
+.main .footer {
+  margin-top: auto;
+}
+.main.fit {
+  max-height: 100vh;
+}
+.main.fit > .rows {
+  flex-shrink: 1000;
+}
+.main.fit > .body {
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.body {
+  border-top: var(--line);
+}
+.body > .panel {
+  width: 320px;
+}
+.body > .panel:first-child {
+  border-top: 0;
+}
+.main > *,
+.panel > * {
+  flex: none;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+h2 {
+  font: 500 11px/16px var(--font);
+}
+input:focus-visible {
+  outline: 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+i {
+  font-style: normal;
+}
+input {
+  user-select: text;
+  outline: 0;
+  border: 0;
+  background: none;
+  color: var(--figma-color-text);
+  min-width: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* --- Preview --- */
+.stage {
+  margin: 0 16px 12px;
+  height: 120px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--figma-color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+canvas {
+  background: var(--figma-color-bg-secondary);
+  outline: var(--line);
+  outline-offset: -1px;
+}
+.stage canvas {
+  display: block;
+  border-radius: var(--radius);
+}
+.stage,
+.screen {
+  position: relative;
+}
+.screen canvas {
+  display: block;
+}
+.expand {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: var(--figma-color-bg);
+  color: var(--figma-color-icon);
+  box-shadow: var(--outline);
+}
+.nothing {
+  color: var(--figma-color-text-secondary);
+  text-align: center;
+}
+/* Every list of changes scrolls the same way (rule 7a): whole rows, then half a row that shows there is more. */
+.rows,
+.inside {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.rows {
+  padding: 0 2px 0 8px;
+  max-height: 172px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rows li {
+  flex: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  padding: 0 4px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg);
+}
+.row:hover {
+  background: var(--figma-color-bg-hover);
+}
+.row.on {
+  background: var(--figma-color-bg-selected);
+}
+.row .eye {
+  color: var(--figma-color-icon-tertiary);
+}
+.row .eye:hover,
+.row .pickrow:focus-visible {
+  background: none;
+}
+.row.on .eye,
+.row .eye:hover {
+  color: var(--figma-color-icon);
+}
+.row.off .pickrow {
+  color: var(--figma-color-text-disabled);
+}
+.grip {
+  display: flex;
+  color: var(--figma-color-icon-secondary);
+  cursor: grab;
+  touch-action: none;
+  margin-right: 4px;
+}
+.pickrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  height: var(--row);
+}
+.sorting > * {
+  transition: transform 0.15s;
+}
+.sorting > .lifted {
+  transition: none;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: grabbing;
+}
+.sorting,
+.sorting * {
+  cursor: grabbing;
+}
+.under {
+  padding: 8px 8px 8px;
+  display: flex;
+}
+.ticks li {
+  padding: 0 0 0 8px;
+}
+.ticks .check {
+  width: 100%;
+  gap: 0;
+}
+.ticks .tick {
+  margin-right: 4px;
+}
+.ticks .cut {
+  margin-left: 4px;
+  text-align: left;
+}
+.help {
+  padding: 12px 16px 16px;
+}
+
+/* --- Settings of a change --- */
+.panel {
+  border-top: var(--line);
+  padding: 12px 16px 16px;
+}
+.panel h2 {
+  margin-bottom: 16px;
+}
+.picked {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  margin: 0 -6px 0 -4px;
+}
+.picked > .icon + .grow {
+  margin-left: 4px;
+}
+.picked .textbtn {
+  color: var(--figma-color-text);
+}
+.picked .iconbtn {
+  color: var(--figma-color-icon);
+}
+.iconbtn.active {
+  background: var(--figma-color-bg-selected);
+}
+.inside {
+  margin-top: 8px;
+  border: var(--line);
+  border-radius: var(--radius);
+  padding: 4px 0 4px 4px;
+  max-height: 88px;
+}
+.inside li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--row);
+}
+.group {
+  margin-top: 16px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--row);
+  text-align: left;
+}
+.tick {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--figma-color-border-strong);
+  background: var(--figma-color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.pair {
+  display: flex;
+  gap: 8px;
+}
+.pair > * {
+  width: var(--column);
+}
+.group .label {
+  margin: 8px 0 4px;
+}
+.input {
+  display: block;
+  height: var(--row);
+  padding: 0 8px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+  border: 1px solid transparent;
+}
+.input:hover {
+  border-color: var(--figma-color-border);
+}
+.input:focus {
+  border-color: var(--figma-color-border-selected);
+}
+.segments {
+  display: flex;
+  height: var(--row);
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+}
+.segments button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  height: var(--row);
+}
+.segments .on {
+  background: var(--figma-color-bg);
+  border-color: var(--figma-color-border);
+}
+.toggles {
+  display: flex;
+  gap: 4px;
+}
+.toggles + .check {
+  margin-top: 8px;
+}
+.toggles button {
+  flex: 1;
+  height: var(--row);
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toggles button:hover {
+  background: var(--figma-color-bg-tertiary);
+}
+.toggles .on,
+.toggles .on:hover {
+  background: var(--figma-color-bg-selected);
+}
+.setting {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+}
+.setting > * {
+  width: var(--column);
+}
+.setting > :last-child {
+  margin-left: 8px;
+}
+.group + .setting {
+  margin-top: 24px;
+}
+.export .setting,
+.export .check {
+  margin-top: 8px;
+}
+.export h2 {
+  margin-bottom: 8px;
+}
+.select {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  width: var(--column);
+  padding-left: 8px;
+  border: var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  white-space: nowrap;
+}
+.select .grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.select:hover {
+  background: var(--figma-color-bg-hover);
+}
+.select.split:hover {
+  background: none;
+}
+.select.split:focus-within {
+  border-color: var(--figma-color-border-selected);
+}
+.chev {
+  border-left: var(--line);
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+.chev:hover {
+  background: var(--figma-color-bg-hover);
+}
+
+/* --- Menus --- */
+.back {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+}
+.menu {
+  position: fixed;
+  z-index: 10;
+  padding: 8px 0;
+  border-radius: var(--radius-popup);
+  background: var(--figma-color-bg);
+  box-shadow:
+    var(--outline),
+    0 2px 14px rgba(0, 0, 0, 0.28);
+  overflow: auto;
+}
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--row);
+  padding: 0 16px 0 4px;
+  white-space: nowrap;
+  outline: 0;
+}
+.item .icon {
+  width: var(--row);
+  height: var(--row);
+}
+.item:disabled {
+  color: var(--figma-color-text-disabled);
+}
+.item .why {
+  margin-left: auto;
+  padding-left: 16px;
+}
+.plain .item {
+  padding-left: 16px;
+}
+.item:hover:not(:disabled),
+.item:focus {
+  background: var(--figma-color-bg-selected);
+}
+
+/* --- 3. Preview: controls and timeline --- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 8px;
+}
+.time {
+  background: var(--figma-color-bg-secondary);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  width: 72px;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  border-top: var(--line);
+  height: 56px;
+  overflow: auto hidden;
+}
+.long {
+  position: relative;
+  height: 55px;
+}
+.ruler {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+}
+.sec {
+  position: absolute;
+  top: 5px;
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: 0.03em;
+  color: var(--figma-color-text-secondary);
+  pointer-events: none;
+}
+.tiles {
+  position: absolute;
+  inset: 25px 0 auto;
+  height: 20px;
+}
+.tile {
+  position: absolute;
+  top: 0;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--figma-color-bg-tertiary);
+  border: 1px solid var(--figma-color-border-strong);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 3px;
+  font-size: 9px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.tile .icon {
+  color: var(--figma-color-icon-secondary);
+}
+.tile:hover {
+  filter: brightness(0.94);
+}
+.tile.on {
+  background: var(--figma-color-bg-selected);
+  border-color: var(--figma-color-border-selected);
+}
+.tiles.sorting .lifted {
+  position: absolute;
+}
+.dropline {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 28px;
+  border-radius: 1px;
+  background: var(--figma-color-border-selected);
+  z-index: 3;
+}
+.dropline[hidden] {
+  display: none;
+}
+.playhead {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 55px;
+  background: var(--figma-color-bg-brand);
+  pointer-events: none;
+}
+.playhead::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  width: 9px;
+  height: 8px;
+  border-radius: 2px;
+  background: inherit;
+}
+.btn.drop {
+  padding-right: 4px !important;
+}
+.btn.drop .icon:last-child {
+  margin-left: 0;
+}
+.btn.lead {
+  display: flex;
+  align-items: center;
+  padding: 0 11px 0 4px;
+}
+.btn.secondary:disabled {
+  color: var(--figma-color-text-disabled);
+  background: none;
+}
+.btn.primary.arrow:disabled {
+  background: var(--figma-color-bg-disabled);
+}
+
+/* --- Side panel: Style Animations --- */
+.side {
+  width: 248px;
+  flex: none;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  border-right: var(--line);
+  overflow: hidden auto;
+}
+.side > * {
+  flex: none;
+}
+.style {
+  padding-bottom: 16px;
+}
+.style > .poprow {
+  margin: 8px 16px 0;
+}
+.style > .pophead + .poprow {
+  margin-top: 0;
+}
+.style > .pophead {
+  height: 48px;
+  padding: 0 12px 0 16px;
+}
+.ground {
+  margin-top: 16px;
+  padding: 16px 16px 0;
+  border-top: var(--line);
+}
+.ground p {
+  margin: 4px -12px 0 0;
+  white-space: nowrap;
+}
+.ground .check {
+  margin: 8px 0 0 76px;
+}
+.picker {
+  border-top: var(--line);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+.side > .picker {
+  flex: 1 0 auto;
+}
+.picker:not(.color) {
+  height: 360px;
+}
+.pophead {
+  display: flex;
+  align-items: center;
+}
+.pophead > :first-child {
+  flex: 1;
+}
+.pophead .iconbtn {
+  margin-right: -4px;
+}
+.picker .pophead {
+  height: 40px;
+  padding: 0 12px 0 16px;
+  border-bottom: var(--line);
+  flex: none;
+}
+.poprow {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  margin-top: 8px;
+}
+.poprow > .muted {
+  width: 76px;
+}
+.poprow > :last-child {
+  width: var(--column);
+}
+.colorfield {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--row);
+  padding: 0 8px 0 4px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+  text-align: left;
+}
+.colorfield .grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  flex: none;
+  box-shadow: var(--swatch-edge);
+  background: linear-gradient(var(--c), var(--c)), var(--checkers);
+}
+.colorfield.on,
+.select.on {
+  outline: var(--line-active);
+  outline-offset: -1px;
+}
+
+/* --- Font picker --- */
+.search {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  margin: 8px 16px 8px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+  flex: none;
+  border: 1px solid transparent;
+}
+.search:focus-within {
+  border-color: var(--figma-color-border-selected);
+}
+.search input::placeholder {
+  color: var(--figma-color-text-secondary);
+}
+.picker > .select {
+  width: auto;
+  margin: 0 16px 8px;
+  flex: none;
+}
+.fontrows,
+.librows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  outline-offset: -1px;
+}
+.tall {
+  position: relative;
+}
+.fontrow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px 0 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.fontrow .icon {
+  width: var(--row);
+  flex: none;
+}
+.fontrow .grow {
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+.face {
+  display: block;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--face) 0 0 / 100% 100% no-repeat;
+  mask: var(--face) 0 0 / 100% 100% no-repeat;
+}
+.weight {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border-top: var(--line);
+}
+.weight > .muted {
+  width: 76px;
+}
+.weight > .select {
+  flex: 1;
+  min-width: 0;
+}
+.fontrow:hover,
+.fontrow.at {
+  background: var(--figma-color-bg-hover);
+}
+.empty {
+  padding: 16px;
+}
+.empty[hidden] {
+  display: none;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: -8px;
+}
+.tab {
+  height: var(--row);
+  padding: 0 8px;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.tab.on {
+  background: var(--figma-color-bg-secondary);
+}
+
+/* --- Color picker --- */
+.sv {
+  position: relative;
+  height: 160px;
+  margin: 12px 16px 10px;
+  border-radius: var(--radius);
+  background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+  flex: none;
+  touch-action: none;
+}
+.knob {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.hue .knob,
+.alpha .knob {
+  top: 50%;
+}
+.sliders {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+.sliders .iconbtn {
+  margin-left: -4px;
+}
+.sliders .iconbtn.active {
+  color: var(--figma-color-icon-selected, var(--figma-color-icon-brand, #007be5));
+}
+.hue,
+.alpha {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  touch-action: none;
+}
+.hue {
+  margin-bottom: 8px;
+  background: linear-gradient(to right, red, #ff0, lime, cyan, blue, #f0f, red);
+}
+.alpha {
+  background: linear-gradient(to right, transparent, var(--c)), var(--checkers);
+}
+.values {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+}
+.values .select {
+  width: 60px;
+}
+.fields {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--row);
+  padding: 0 8px;
+  border-radius: var(--radius);
+  background: var(--figma-color-bg-secondary);
+  min-width: 0;
+}
+.fields .pct {
+  width: var(--row);
+  text-align: right;
+  flex: none;
+}
+.page {
+  border-top: var(--line);
+  padding: 6px 16px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  height: 18px;
+  overflow: hidden;
+}
+.chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  box-shadow: var(--swatch-edge);
+}
+.libcolor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  padding: 0 16px;
+  text-align: left;
+}
+.libcolor .grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.libcolor:hover {
+  background: var(--figma-color-bg-hover);
+}
+.libcolor.on {
+  background: var(--figma-color-bg-selected);
+}
+
+/* --- Scrollbars and motion --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.7);
+}
+::-webkit-scrollbar-thumb:active {
+  background: rgba(128, 128, 128, 0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+  .bar i {
+    transition: none;
+  }
+}
+
+/* --- Over everything --- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* The large preview lies over the window (rule 18h). */
+.full {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--figma-color-bg);
+}
+.fullstage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--figma-color-bg-secondary);
+}
+.fullstage canvas {
+  display: block;
+  flex: none;
+}
+.fullbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px 0 8px;
+  border-top: var(--line);
+}
+.fullbar .grow {
+  flex: 0 1 auto;
+  max-width: 40%;
+}
+.time.wide {
+  width: auto;
+  white-space: nowrap;
+}
+.seek {
+  position: relative;
+  flex: 1;
+  min-width: 80px;
+  height: var(--row);
+  margin: 0 8px;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: var(--radius);
+}
+.seek::before,
+.seek i {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--figma-color-bg-tertiary);
+  width: 100%;
+}
+.seek i {
+  background: var(--figma-color-bg-brand);
+}
+.seek b {
+  position: absolute;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--figma-color-bg-brand);
+}
+
+/* The eyedropper: the canvas lies behind the plugin, which stays where it was. */
+.dropping .stage canvas,
+.dropping .screen canvas,
+.scene {
+  cursor:
+    var(--dropper) 5 19,
+    crosshair;
+}
+.scene {
+  position: fixed;
+  z-index: 0;
+}
+.oncanvas {
+  background: var(--figma-color-bg-secondary);
+}
+.oncanvas #app {
+  position: fixed;
+  z-index: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--figma-color-bg);
+  border-radius: 0 0 13px 13px;
+  box-shadow:
+    var(--outline),
+    0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.loupe {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 272px;
+  padding: 8px 12px 8px 8px;
+  pointer-events: none;
+  border-radius: var(--radius-popup);
+  background: #1e1e1e;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 24px rgba(0, 0, 0, 0.3);
+}
+.loupe[hidden],
+.loupeline[hidden] {
+  display: none;
+}
+.loupe canvas {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  outline: 0;
+  border-radius: var(--radius);
+}
+.loupeline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--row);
+  font-weight: 500;
+}
+.loupeline.muted {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+.loupeline .swatch {
+  margin: 0 4px 0 5px;
+}
+.loupeline svg {
+  color: #fff;
+}
+.loupe kbd {
+  font: inherit;
+  font-weight: 400;
+  padding: 0 5px;
+  line-height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+}

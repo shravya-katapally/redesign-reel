@@ -1,0 +1,314 @@
+[
+ {
+  "id": "added",
+  "n": 1,
+  "name": "Layer added",
+  "old": false
+ },
+ {
+  "id": "removed",
+  "n": 2,
+  "name": "Layer removed",
+  "old": true
+ },
+ {
+  "id": "shown",
+  "n": 3,
+  "name": "Layer shown",
+  "old": false
+ },
+ {
+  "id": "hidden",
+  "n": 4,
+  "name": "Layer hidden",
+  "old": false
+ },
+ {
+  "id": "order",
+  "n": 5,
+  "name": "Layer order",
+  "old": false
+ },
+ {
+  "id": "grouped",
+  "n": 6,
+  "name": "Grouped or ungrouped",
+  "old": false
+ },
+ {
+  "id": "swapped",
+  "n": 7,
+  "name": "Component swapped",
+  "old": false
+ },
+ {
+  "id": "variant",
+  "n": 8,
+  "name": "Variant changed",
+  "old": false
+ },
+ {
+  "id": "moved",
+  "n": 9,
+  "name": "Moved",
+  "old": true
+ },
+ {
+  "id": "rotated",
+  "n": 10,
+  "name": "Rotated",
+  "old": false
+ },
+ {
+  "id": "flipped",
+  "n": 11,
+  "name": "Flipped",
+  "old": false
+ },
+ {
+  "id": "width",
+  "n": 12,
+  "name": "Width",
+  "old": false
+ },
+ {
+  "id": "height",
+  "n": 13,
+  "name": "Height",
+  "old": false
+ },
+ {
+  "id": "widthHeight",
+  "n": 14,
+  "name": "Width and height",
+  "old": true
+ },
+ {
+  "id": "direction",
+  "n": 15,
+  "name": "Direction",
+  "old": false
+ },
+ {
+  "id": "alignment",
+  "n": 16,
+  "name": "Alignment",
+  "old": false
+ },
+ {
+  "id": "gap",
+  "n": 17,
+  "name": "Item spacing",
+  "old": true
+ },
+ {
+  "id": "padding",
+  "n": 18,
+  "name": "Padding",
+  "old": false
+ },
+ {
+  "id": "wrap",
+  "n": 19,
+  "name": "Wrap",
+  "old": false
+ },
+ {
+  "id": "resizing",
+  "n": 20,
+  "name": "Resizing",
+  "old": false
+ },
+ {
+  "id": "grid",
+  "n": 21,
+  "name": "Grid",
+  "old": false
+ },
+ {
+  "id": "textContent",
+  "n": 22,
+  "name": "Text content",
+  "old": true
+ },
+ {
+  "id": "fontFamily",
+  "n": 23,
+  "name": "Font family",
+  "old": false
+ },
+ {
+  "id": "fontWeight",
+  "n": 24,
+  "name": "Font weight",
+  "old": false
+ },
+ {
+  "id": "fontSize",
+  "n": 25,
+  "name": "Font size",
+  "old": false
+ },
+ {
+  "id": "textColor",
+  "n": 26,
+  "name": "Text color",
+  "old": false
+ },
+ {
+  "id": "lineHeight",
+  "n": 27,
+  "name": "Line height",
+  "old": false
+ },
+ {
+  "id": "letterSpacing",
+  "n": 28,
+  "name": "Letter spacing",
+  "old": false
+ },
+ {
+  "id": "paragraphSpacing",
+  "n": 29,
+  "name": "Paragraph spacing",
+  "old": false
+ },
+ {
+  "id": "textAlign",
+  "n": 30,
+  "name": "Text alignment",
+  "old": false
+ },
+ {
+  "id": "textCase",
+  "n": 31,
+  "name": "Text case",
+  "old": false
+ },
+ {
+  "id": "decoration",
+  "n": 32,
+  "name": "Underline or strikethrough",
+  "old": false
+ },
+ {
+  "id": "list",
+  "n": 33,
+  "name": "List style",
+  "old": false
+ },
+ {
+  "id": "link",
+  "n": 34,
+  "name": "Link",
+  "old": false
+ },
+ {
+  "id": "fillAdded",
+  "n": 35,
+  "name": "Fill added",
+  "old": false
+ },
+ {
+  "id": "fillRemoved",
+  "n": 36,
+  "name": "Fill removed",
+  "old": false
+ },
+ {
+  "id": "fillColor",
+  "n": 37,
+  "name": "Fill color",
+  "old": false
+ },
+ {
+  "id": "gradient",
+  "n": 38,
+  "name": "Gradient",
+  "old": false
+ },
+ {
+  "id": "image",
+  "n": 39,
+  "name": "Image replaced",
+  "old": false
+ },
+ {
+  "id": "imageCrop",
+  "n": 40,
+  "name": "Image crop",
+  "old": false
+ },
+ {
+  "id": "borderAdded",
+  "n": 41,
+  "name": "Border added",
+  "old": false
+ },
+ {
+  "id": "borderRemoved",
+  "n": 42,
+  "name": "Border removed",
+  "old": false
+ },
+ {
+  "id": "borderColor",
+  "n": 43,
+  "name": "Border color",
+  "old": false
+ },
+ {
+  "id": "borderWidth",
+  "n": 44,
+  "name": "Border width",
+  "old": false
+ },
+ {
+  "id": "borderStyle",
+  "n": 45,
+  "name": "Border style",
+  "old": false
+ },
+ {
+  "id": "radius",
+  "n": 46,
+  "name": "Corner radius",
+  "old": false
+ },
+ {
+  "id": "shadow",
+  "n": 47,
+  "name": "Shadow",
+  "old": false
+ },
+ {
+  "id": "blur",
+  "n": 48,
+  "name": "Blur",
+  "old": false
+ },
+ {
+  "id": "opacity",
+  "n": 49,
+  "name": "Opacity",
+  "old": false
+ },
+ {
+  "id": "blend",
+  "n": 50,
+  "name": "Blend mode",
+  "old": false
+ },
+ {
+  "id": "merged",
+  "n": 51,
+  "name": "Merged",
+  "old": true
+ },
+ {
+  "id": "other",
+  "n": 52,
+  "name": "Other",
+  "old": false
+ }
+]
